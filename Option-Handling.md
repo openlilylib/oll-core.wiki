@@ -49,13 +49,40 @@ The last example may serve as an indication how openLilyLib options may be used 
 
 Once an option has been registered it can be accessed with `\setOption` and `\getOption` as described above.
 
-#### Advanced Access to Options
+#### Advanced Setting of Options
 
-* \setOption with optional force-set argument
-* \setChildOption
-* \getOptionWithFallback
-* \getChildOption
-* \getChildOptionWithFallback
-* \displayOptions
-* \describePackage
-* \displayModuleOptions
+`\setOption` has an optional first boolean argument which - if set - makes the command behave like `\registerOption` by implicitly creating intermediate nodes before trying to access an unregistered option. This will rarely be useful except when the optional argument is for some reason or another determined programmatically.
+
+`\setChildOption <path> <child> <value>` accepts a symbol-list as path (like `\setOption`) plus the name of a child option. The main path must exist but the child may implicitly be created. The main use of this command is when iterating over a list of options that aren't known in advance, for example from a `\with {}` block.
+
+```lilypond
+% Define an alist with grob names as keys and colors as values.
+% This would be passed as items to a \with {} block
+#(define options
+  `((NoteHead . ,red)
+    (Stem . ,green)
+    (Flag . ,blue)))
+
+#(for-each
+   (lambda (o)
+     (setChildOption '(local grob-colors) (car o) (cdr o)))
+    options)
+```
+
+#### Retrieving Option Values
+
+`\getOptionWithFallback <path> <default>` retrieves an option value, but different from the regular `\getOption` it doesn't fail when the option isn't registerd but instead returns the given default value.
+
+`\getChildOption <path> <child>` corresponds to `\setChildOption` in so far as it appends the child node to the main path for retrieval.
+
+`\getChildOptionWithFallback <path> <child> <default>` should by now be self-explaining.
+
+#### Introspection of Options
+
+`oll-core` provides some functions to inspect various aspects of the option tree.
+
+`\displayOption` simply pretty-prints the whole option tree object. The function is useful for debugging and for learning about the internals of the option handling mechanism.
+
+`\describePackage <package>` prints a (not-very-polished) representation of a (loaded) package's metadata (as provided by the package maintainer). It contains a number of interesting items, but the most commonly useful may be the list of exported modules in a package.
+
+`\displayModuleOptions <module>` lists all options and values in a module or package. If `<module>` is a single symbol it is interpreted as a package name, if it is a symbol-list it's the path to a module. If either of them is not loaded (or e.g. misspelled) a warning is printed. This function is useful for finding out/recalling which options a module supports and to which value they are currently set.
