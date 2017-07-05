@@ -1,0 +1,1 @@
+When the `oll-core` package has been loaded (explicitly or implicitly through another package) a number of tools and functions are immediately available. Some of them are described in broad terms on the following pages, while for full documentation for now only the source code is available.
