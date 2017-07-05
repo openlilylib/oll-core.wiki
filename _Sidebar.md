@@ -3,6 +3,4 @@
 * [[oll-core|oll-core]]
     * [[Option Handling|Option-Handling]]
     * [[Logging|logging]]
-    * [[Miscellaneous Functions|misc]]
-        * [[Path/File Handling|path]]
-        * [[LilyPond Version|lily-version]]
+    * [[Miscellaneous Functions|Miscellaneous-Functionality]]
