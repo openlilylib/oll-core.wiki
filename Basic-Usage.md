@@ -116,4 +116,4 @@ may be tediously verbose but is definitely “correct”.
 
 #### Package and Module Options
 
-Note that package and modules options can *not* only be set upon loading but also individually. Many can even be changed within the music. This is explained in detail on [[option handling|options]].
+Note that package and modules options can *not* only be set upon loading but also individually. Many can even be changed within the music. This is explained in detail on [[option handling|Option-Handling]].
