@@ -1,5 +1,3 @@
-# Basic Usage
-
 In order to use an openLilyLib package it first has to be *loaded*, which we'll see in a minute. Any package defines an arbitrary number of new commands that are available to the LilyPond document, or it executes custom code that already affects the appearance or behaviour upon loading. A package can provide *modules* that can be loaded independently, and it can be configurable through *options*. The details of modules, behavior and options should be documented by each package itself.
 
 ## Loading `oll-core`
