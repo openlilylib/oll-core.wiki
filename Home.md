@@ -2,6 +2,9 @@
 
 These pages are intended to temporarily give a general overview about the *openLilyLib* package infrastructure for the [GNU LilyPond](http://lilypond.org) music notation software. As long as there is no *proper* documentation (see the [Documentation Generation](https://github.com/openlilylib/oll-core/projects/1) project) they will get you going with the infrastructure and its packages.
 
+> **Disclaimer:**  
+Right now (July 4, 2017) these pages are still invalid as they correspond to an unmerged branch in the repository.
+
 ## What *Is* openLilyLib?
 
 Calling openLilyLib a “package infrastructure” is somewhat misleading as it actually serves a two-fold goal: providing a collection of ready-to-use functionality for LilyPond (bundled in *packages*) - and an infrastructure to make it easier to build modular and reusable bits of code and functionality.
