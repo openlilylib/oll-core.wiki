@@ -1,7 +1,7 @@
 * [[Home|home]]
 * [[Basic Usage|Basic-Usage]]
 * [[oll-core|oll-core]]
-    * [[Option Handling|options]]
+    * [[Option Handling|Option-Handling]]
     * [[Logging|logging]]
     * [[Miscellaneous Functions|misc]]
         * [[Path/File Handling|path]]
