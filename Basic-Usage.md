@@ -2,13 +2,13 @@ In order to use an openLilyLib package it first has to be *loaded*, which we'll 
 
 ## Loading `oll-core`
 
-The first step should usually be loading openLilyLib “as such” with
+The first step is loading openLilyLib “as such” with
 
 ```lilypond
 \include "oll-core/package.ily"
 ```
 
-Assuming the basic installation procedures on the [[introductory page|home]] have been successfully completed this should compile (without visible result) and load the openLilyLib *infrastructure*. This include could actually be skipped as loading `oll-core` is the first thing any package will do implicitly (don't worry too much about efficiency - the package code will only be executed *once*). However, loading `oll-core` already makes many useful tools available, so it can even make sense to load it as the *only* openLilyLib package.
+Assuming the basic installation procedures on the [[introductory page|home]] have been successfully completed this should compile (without visible result) and load the openLilyLib *infrastructure*. Loading `oll-core` makes many useful tools available, so it can even make sense to load it as the *only* openLilyLib package.
 
 ## Loading Packages
 
@@ -35,7 +35,7 @@ The accepted option names are defined by each package, and unknown options are d
 
 #### Loading Packages With Modules
 
-If a package exports *modules* these are by default *not* loaded implicitly together with the package. However, with the special option `modules` one or more modules can be specified in symbol-list dot notation:
+If a package exports *modules* these are by default *not* loaded implicitly together with the package. However, with the special option `modules` one or more (top-level) modules can be specified in symbol-list dot notation:
 
 ```lilypond
 \loadPackage \with {
@@ -50,13 +50,13 @@ analysis
 scholarLY
 ```
 
-In the first example two modules, `arrows` and `frames` are loaded together with the package `analysis`, the second shows how a single module is loaded. Module names are case insensitive too, but if a module is not present (e.g. mistyped) it is ignored with a warning. Note that while modules can be configured with options too, this is not supported by this syntax. For better control modules have to be loaded separately:
+In the first example two modules, `arrows` and `frames` are loaded together with the package `analysis`, the second shows how a single module is loaded. Module names should be used in their proper case, and if a module is not present (e.g. mistyped) it is ignored with a warning. Note that while modules can be configured with options too, this is not supported by this syntax. For better control modules have to be loaded separately:
 
 ## Loading Modules
 
 #### Loading a Single Module
 
-The basic command to load a module is `\loadModule [options] module-path`. `module-path` is a symbol-list whose first element is the package name and the remaining elements specify the “path” to the (sub-)module. Currently no submodules exist but once the `snippets` repository has been fully converted there will be many like those in the following examples:
+The basic command to load a module is `\loadModule [options] module-path`. `module-path` is a symbol-list whose first element is the package name and the remaining elements specify the “path” to the (sub-)module. Currently [`snippets`](https://github.com/openlilylib/snippets) is the only package with actual submodules.
 
 ```lilypond
 % load the “editorial-functions” module from the “scholarly” package
@@ -84,13 +84,13 @@ analysis.frames
 
 `\loadModules <package> <modules>` loads multiple modules from one package. As with `\loadModule` the package may implicitly be loaded along the way, and as with the `modules` option of `\loadPackage` module options can *not* be passed with this invocation.
 
-`<modules>` has to be a list whose elements are either Scheme `symbol`s or `symbol-list`s. Any symbol will be interpreted as a top-level module while symbol-lists refer to submodules:
+`<modules>` has to be a list whose elements are either Scheme `symbol`s or `symbol-list`s. Any symbol will be interpreted as a top-level module while symbol-lists refer to submodules, so the following “flat” symbol-list 
 ```lilypond
 \loadModules analysis arrows.frames
 % or
 \loadModules analysis #'(arrows frames)
 ```
-loads the two modules `arrows` and `frames` from the `analysis` package.
+loads the two modules `arrows` and `frames` from the `analysis` package, while
 
 ```lilypond
 \loadModules scholarly
@@ -100,11 +100,9 @@ loads the two modules `arrows` and `frames` from the `analysis` package.
    annotate)
 ```
 
-would load the `editorial-functions` and `annotate` top-level modules and the `export-latex` and `export.html` submodules (note that these don't exist yet).
+would load the `editorial-functions` and `annotate` top-level modules and the `export/latex` and `export/html` submodules (note that these don't exist yet).
 
 ## Conclusion
-
-It is recommended practice to first load the `oll-core` package (“explicit is better than implicit”), but this is not mandatory.
 
 There are several commands to load packages and modules, and they may seem conflicting. However, they provide different trade-offs between loading multiple items at once and providing fine-grained control, so there may be different “best practices” for different use cases. If in doubt the basic order
 
