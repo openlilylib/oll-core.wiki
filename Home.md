@@ -28,7 +28,7 @@ All openLilyLib packages (except `snippets`) depend on `oll-core`, so installing
 
 #### Preparation
 
-openLilyLib resides in a “root” folder of your choice, (e.g. `~/openlilylib` on *nix systems), so this should be created first. In order to use packages this root directory has to be added to LilyPond's include path, which can be achieved by passing it to LilyPond's `-I` command line option. When using the [Frescobaldi](http://frescobaldi.org) IDE the directory can be added to the corresponding list in the *Preferences* dialog.
+openLilyLib resides in a “root” folder of your choice, (e.g. `~/openlilylib` on *nix systems), so this should be created first. In order to use packages this root directory has to be added to LilyPond's include path, which can be achieved by passing it to LilyPond's `-I` command line option. *NOTE:* The path to openLilyLib has to be given as an absolute path. When using the [Frescobaldi](http://frescobaldi.org) IDE the directory can be added to the corresponding list in the *Preferences* dialog.
 
 #### Obtaining a Package
 
